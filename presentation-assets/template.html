@@ -1,0 +1,624 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VPN_Checker 2.3 — презентация</title>
+<style>
+:root{
+  color-scheme:dark;
+  --ink:#eaf2fb; --muted:#94a7bd; --dim:#6b8099;
+  --acc:#57f0c0; --acc2:#8aa6ff; --warn:#ffb45c; --bad:#ff6f85;
+  --bg:#060b14; --line:#22344a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  background:#04080e;color:var(--ink);
+  font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  -webkit-font-smoothing:antialiased;
+}
+.deck{position:relative}
+.slide{
+  display:none;position:relative;min-height:100vh;overflow-x:hidden;
+  background:
+    radial-gradient(ellipse 70% 60% at 85% 8%,rgba(87,240,192,.13),transparent 60%),
+    radial-gradient(ellipse 60% 55% at 5% 95%,rgba(138,166,255,.11),transparent 62%),
+    linear-gradient(150deg,#0b1626 0%,var(--bg) 60%,#050a11 100%);
+}
+.slide.active{display:flex}
+.inner{width:min(1360px,100%);margin:auto;padding:5.5vh 5.5vw 10vh}
+.eyebrow{
+  font:700 11.5px/1.2 ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.26em;color:var(--acc);margin-bottom:2.4vh;text-transform:uppercase;
+}
+h1,h2{margin:0;letter-spacing:-.045em;line-height:1.03;font-weight:800}
+h2{font-size:clamp(32px,4.4vw,68px);margin:0 0 3.2vh;max-width:1080px}
+h1{font-size:clamp(40px,5.2vw,82px);margin:0 0 2.6vh}
+em{color:var(--acc);font-style:normal}
+code{font:inherit;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.88em;color:#bfe9dc;background:rgba(87,240,192,.08);border:1px solid rgba(87,240,192,.18);border-radius:5px;padding:1px 5px;white-space:nowrap}
+h2 em,h1 em{position:relative}
+.lead{font-size:clamp(17px,1.65vw,26px);line-height:1.4;max-width:730px;color:#dbe7f3}
+.muted,.footnote{color:var(--muted);max-width:760px;font-size:clamp(14px,1.1vw,17px)}
+.footnote{margin-top:3.5vh}
+p{margin:0 0 1.1em}
+.columns{display:grid;grid-template-columns:1fr 1.12fr;gap:4.5vw;align-items:center}
+.columns.wide-left{grid-template-columns:1.15fr 1fr}
+.columns.even{grid-template-columns:1fr 1fr}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin:2.6vh 0}
+.pills span{
+  border:1px solid #2f5a55;border-radius:100px;padding:6px 13px;
+  font:700 10.5px/1 ui-monospace,monospace;letter-spacing:.14em;color:var(--acc);
+  background:rgba(87,240,192,.06);
+}
+.pills span.alt{border-color:#37446e;color:var(--acc2);background:rgba(138,166,255,.07)}
+figure{margin:0}
+figure img{display:block;width:100%;max-height:58vh;object-fit:contain;object-position:center top;
+  border:1px solid #2b4058;border-radius:12px;background:#0a1220;
+  box-shadow:0 26px 70px rgba(0,0,0,.55),0 0 0 1px rgba(87,240,192,.05)}
+figcaption{font:12px/1.4 ui-monospace,monospace;color:#849bb2;margin-top:9px;letter-spacing:.02em}
+.grid{display:grid;gap:13px}
+.grid.two{grid-template-columns:repeat(2,1fr)}
+.grid.three{grid-template-columns:repeat(3,1fr)}
+.card{border:1px solid var(--line);background:rgba(16,28,44,.72);border-radius:14px;padding:20px 22px}
+.card .n{font:700 12px ui-monospace,monospace;color:var(--acc);letter-spacing:.14em}
+.card h3{font-size:18px;margin:9px 0 6px;letter-spacing:-.01em}
+.card p{color:var(--muted);margin:0;font-size:14.5px;line-height:1.45}
+.tile{
+  display:flex;gap:18px;align-items:flex-start;padding:16px 18px;
+  border:1px solid var(--line);background:rgba(16,28,44,.6);border-radius:13px;
+}
+.tile b{color:var(--acc);font:700 13px ui-monospace,monospace;min-width:26px;padding-top:3px}
+.tile span{font-size:16.5px;line-height:1.35}
+.tile small{display:block;color:var(--muted);font-size:13.5px;margin-top:3px}
+.stack{display:grid;gap:10px}
+.hero-mark{
+  position:absolute;right:-1vw;top:-4vh;font-size:clamp(150px,25vw,340px);font-weight:800;
+  line-height:.8;letter-spacing:-.09em;color:rgba(87,240,192,.05);pointer-events:none;user-select:none;
+}
+.hero-mark span{display:block;font:13px ui-monospace,monospace;letter-spacing:.2em;color:rgba(120,200,175,.5)}
+.author,.repo{margin-top:5vh;font:13.5px ui-monospace,monospace;color:#a3d3c5;letter-spacing:.02em}
+.repo a{color:var(--acc);text-decoration:none;border-bottom:1px dotted rgba(87,240,192,.5)}
+.shotbig img{max-height:64vh}
+ul.ticks{list-style:none;margin:0;padding:0;display:grid;gap:11px}
+ul.ticks li{position:relative;padding-left:26px;color:#cfdcea;font-size:16px;line-height:1.42}
+ul.ticks li:before{content:"";position:absolute;left:2px;top:.55em;width:8px;height:8px;border-radius:2px;
+  background:var(--acc);box-shadow:0 0 12px rgba(87,240,192,.7)}
+ul.ticks li.bad:before{background:var(--bad);box-shadow:0 0 12px rgba(255,111,133,.6)}
+ul.ticks li.warn:before{background:var(--warn);box-shadow:0 0 12px rgba(255,180,92,.55)}
+ul.ticks small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+table.cmp{width:100%;border-collapse:collapse;font-size:15px}
+table.cmp th,table.cmp td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:top}
+table.cmp th{font:700 11px ui-monospace,monospace;letter-spacing:.14em;color:var(--dim);text-transform:uppercase}
+table.cmp td:first-child{color:#cfdcea;width:34%}
+table.cmp td.v1{color:#93a6bb}
+table.cmp td.v2{color:#dff7ef}
+table.cmp tr td.v2 strong{color:var(--acc)}
+.kpi{display:flex;gap:26px;flex-wrap:wrap;margin:2.6vh 0 0}
+.kpi div{border-left:2px solid var(--acc);padding-left:14px}
+.kpi b{display:block;font-size:clamp(22px,2.4vw,34px);letter-spacing:-.03em;line-height:1}
+.kpi small{color:var(--muted);font-size:12.5px;letter-spacing:.06em;text-transform:uppercase}
+.steps{display:grid;grid-template-columns:repeat(6,1fr);gap:8px;margin-top:2vh}
+.steps div{border:1px solid var(--line);border-radius:10px;padding:12px 10px;background:rgba(16,28,44,.6)}
+.steps b{display:block;font:700 10.5px ui-monospace,monospace;color:var(--acc);letter-spacing:.14em}
+.steps span{font-size:13.5px;line-height:1.3;display:block;margin-top:6px;color:#d3dfec}
+.quote{border-left:2px solid var(--acc);padding:2px 0 2px 22px;color:#dbe7f3;font-size:clamp(17px,1.7vw,24px);line-height:1.4;max-width:760px}
+.quote small{display:block;color:var(--dim);font:12px ui-monospace,monospace;margin-top:12px;letter-spacing:.1em}
+.badge-row{display:flex;gap:10px;flex-wrap:wrap;margin:2vh 0}
+.badge{font:700 11.5px ui-monospace,monospace;letter-spacing:.1em;padding:8px 13px;border-radius:8px}
+.badge.ok{background:rgba(87,240,192,.12);color:var(--acc);border:1px solid rgba(87,240,192,.45)}
+.badge.no{background:rgba(255,111,133,.12);color:var(--bad);border:1px solid rgba(255,111,133,.45)}
+.badge.n{background:rgba(255,180,92,.1);color:var(--warn);border:1px solid rgba(255,180,92,.4)}
+.nav{position:fixed;z-index:9;bottom:16px;left:5.5vw;right:5.5vw;display:flex;align-items:center;gap:9px}
+.nav button{
+  background:#101f31;color:#e7f2fb;border:1px solid #2c4460;border-radius:8px;
+  padding:9px 13px;cursor:pointer;font:600 13px system-ui;transition:.15s;
+}
+.nav button:hover{border-color:var(--acc);color:var(--acc)}
+.counter{font:12px ui-monospace,monospace;color:#8ea3b9;margin-left:auto}
+.hint{color:#6f8598;font-size:11.5px;margin-left:8px}
+.progress{height:2px;background:#16273a;position:fixed;bottom:0;left:0;width:100%;z-index:9}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--acc2),var(--acc));transition:width .22s}
+@media(max-width:860px){
+  .inner{padding:8vh 6vw 14vh}
+  .columns,.columns.wide-left,.columns.even{grid-template-columns:1fr;gap:22px}
+  .grid.two,.grid.three{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,1fr)}
+  figure img{max-height:44vh}
+  .shotbig img{max-height:46vh}
+  .hero-mark{font-size:45vw;top:0}
+  .hint{display:none}
+  .kpi{gap:16px}
+}
+@media print{
+  body{background:#fff}
+  .slide,.slide.active{display:flex;min-height:100vh;break-after:page;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+  .nav,.progress{display:none}
+}
+</style>
+</head>
+<body>
+<div class="deck">
+
+<!-- 01 COVER -->
+<section class="slide cover">
+  <div class="inner">
+    <div class="eyebrow">VPN_CHECKER · 2.3.0 · WINDOWS · .NET 10</div>
+    <h1>Google решил, что<br>твой IP — <em>из России.</em></h1>
+    <p class="lead">Сервер в Нидерландах. YouTube без Premium. Gemini «недоступен».
+      А Google AI Studio — внезапно пускает. VPN_Checker показывает, <em>почему</em> так происходит,
+      и что с этим делать.</p>
+    <div class="pills"><span>6 СИГНАЛОВ GOOGLE</span><span>AI STUDIO</span><span>RIPE/RDAP</span><span>ТСПУ · 16 КБ</span><span>AGPL-3.0</span></div>
+    <div class="hero-mark">VC<span>VPN_CHECKER</span></div>
+    <div class="author">AnfieldCorsair &nbsp;/&nbsp; 2026 &nbsp;·&nbsp; выросло из NetworkChecker</div>
+  </div>
+</section>
+
+<!-- 02 PROBLEM -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">01 / ПРОБЛЕМА</div>
+    <h2>«Работает» и «работает<br>у Google» — <em>разные вещи.</em></h2>
+    <div class="columns">
+      <div>
+        <p class="lead">ВПН честно поднят. Exit-IP — зарубежный. Но Google смотрит не на страну в GeoIP,
+          а на свою собственную гео-таблицу, где у подсети может висеть метка <em>RU</em>.</p>
+        <p class="muted">Метку ставят за массовый трафик с российских Wi-Fi/GPS,
+          за регистратора подсети в RIPE, за абузы. Физически сервер может стоять в Амстердаме —
+          для Google он «прокажённый».</p>
+      </div>
+      <div class="stack">
+        <div class="tile"><b>01</b><span>YouTube Premium «not available in your country»<small>или витрина Google Play внезапно в рублях</small></span></div>
+        <div class="tile"><b>02</b><span>Gemini Web отдаёт <code>/unsupported</code><small>при формально разрешённом регионе</small></span></div>
+        <div class="tile"><b>03</b><span>Непонятно, менять ли сервер<small>или дело вообще не в сервере</small></span></div>
+      </div>
+    </div>
+    <p class="footnote">Самое неприятное: у Google <em>разные</em> гео-таблицы для YouTube/Search и для API-шлюза AI Studio.
+      Поэтому один и тот же IP может быть «заблокирован» в Gemini и «разрешён» в AI Studio одновременно.</p>
+  </div>
+</section>
+
+<!-- 03 ORIGIN STORY -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">02 / ИСТОРИЯ · ГЛАВА ПЕРВАЯ</div>
+    <h2>Сначала это был<br><em>обычный NetworkChecker.</em></h2>
+    <div class="columns">
+      <div>
+        <p class="lead">Тот же автор. Другой замысел: универсальная диагностика сети для Windows —
+          маршруты, DNS, адаптеры, прокси, «а не сидит ли тут ВПН».</p>
+        <ul class="ticks">
+          <li>Проверка · Сеть · <b>Глазами сайта</b> · История · Справка</li>
+          <li>Индекс 0–100 как эвристика, честно помеченная «не вероятность»</li>
+          <li>Вкладка «Глазами сайта» — что о вас «думает» сайт по GeoIP</li>
+          <li>История прогонов, сравнение, экспорт в PDF/HTML/CSV</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="{{IMG:presentation-assets/v1/02-dashboard-simple-result.png}}" alt="NetworkChecker 1.6 — простой режим">
+        <figcaption>NetworkChecker 1.6 · «Просто» — реальный скриншот ветки main</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- 04 V1 SCREENS -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">03 / ЧТО УМЕЛА ПЕРВАЯ ВЕРСИЯ</div>
+    <h2>Хорошая диагностика.<br><em>Но про «вообще сеть».</em></h2>
+    <div class="grid two" style="margin-bottom:14px">
+      <figure><img src="{{IMG:presentation-assets/v1/03-dashboard-pro-result.png}}" style="max-height:30vh" alt="Подробный режим 1.6"><figcaption>«Подробно» · полный отчёт с находками</figcaption></figure>
+      <figure><img src="{{IMG:presentation-assets/v1/05-network-overview.png}}" style="max-height:30vh" alt="Обзор сети 1.6"><figcaption>«Сеть» · адаптеры, маршруты, DNS</figcaption></figure>
+      <figure><img src="{{IMG:presentation-assets/v1/09-history-compare.png}}" style="max-height:30vh" alt="История и сравнение 1.6"><figcaption>История · сравнение двух прогонов</figcaption></figure>
+      <figure><img src="{{IMG:presentation-assets/v1/06-history.png}}" style="max-height:30vh" alt="История 1.6"><figcaption>Локальная история прогонов</figcaption></figure>
+    </div>
+    <p class="footnote">Плюс: экспорт в PDF/DOCX/XLSX/CSV/Markdown/JSON, просмотр PCAP, WFP/ETW-наблюдение.
+      Всё это — про сеть машины, а не про ваш конкретный ВПН-сервер.</p>
+  </div>
+</section>
+
+<!-- 05 WEAK SPOT -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">04 / СЛАБОЕ МЕСТО V1</div>
+    <h2>«Прокажённость по гуглу»<br>определялась <em>на глазок.</em></h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">В первой версии «Глазами сайта» — это <b>эвристика по GeoIP</b>:
+          данные одного сервиса плюс локальные сведения о часовом поясе. Никаких живых запросов к Google.</p>
+        <ul class="ticks">
+          <li class="bad">Ни одного реального сигнала от YouTube, Play или Gemini<small>все выводы — из чужой базы GeoIP</small></li>
+          <li class="bad">Нет проверки Google AI Studio<small>в коде v1 такой проверки не существовало вообще</small></li>
+          <li class="bad">Нет аудита всех IP из подписки<small>только тот адрес, на котором вы сейчас сидите</small></li>
+          <li class="warn">Сервер помечался как «чистый»/«подозрительный» по догадке</li>
+        </ul>
+      </div>
+      <figure>
+        <img src="{{IMG:presentation-assets/v1/10-site-view.png}}" alt="Глазами сайта, версия 1.6">
+        <figcaption>v1.6 · «Глазами сайта» — 65/100 «условный балл», без единого запроса к Google</figcaption>
+      </figure>
+    </div>
+    <p class="footnote">Итог: ответ «наверное, ВПН видно» — вместо ответа «Google видит метку RU, вот 6 доказательств».</p>
+  </div>
+</section>
+
+<!-- 06 REFACTOR -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">05 / ТОЧКА ПОВОРОТА</div>
+    <h2>Глобальный рефакторинг.<br>И <em>другой продукт.</em></h2>
+    <div class="columns">
+      <div>
+        <p class="lead">Когда фокус сместился с «сеть вообще» на «мой ВПН и метка RU у Google»,
+          стало понятно: это не ещё одна вкладка. Это отдельное приложение.</p>
+        <p class="muted">Кодовая база разделилась на чистое ядро диагностики и отдельный UI-слой,
+          получила новое имя и собственную версионность. NetworkChecker остался как есть — в своей ветке.</p>
+        <div class="pills"><span>VpnChecker.Core</span><span>VpnChecker.App</span><span>Core без UI-зависимостей</span></div>
+      </div>
+      <div class="stack">
+        <div class="tile"><b>→</b><span>NetworkChecker.*<small>универсальная диагностика сети</small></span></div>
+        <div class="tile"><b>↓</b><span>глобальный рефакторинг<small>выделение ядра, отказ от UI-связности, 0 warnings</small></span></div>
+        <div class="tile"><b>✓</b><span>VpnChecker.Core + VpnChecker.App<small>отдельное приложение VPN_Checker v2.x</small></span></div>
+      </div>
+    </div>
+    <div class="kpi">
+      <div><b>245</b><small>файлов изменено</small></div>
+      <div><b>+16 595</b><small>строк добавлено</small></div>
+      <div><b>−21 514</b><small>строк удалено</small></div>
+      <div><b>1 → 2</b><small>продукт вместо одного</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 07 TWO MODES -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">06 / ИНТЕРФЕЙС</div>
+    <h2>Два режима.<br>Одна программа. <em>Разная глубина.</em></h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">По умолчанию — <b>Базовый режим</b>: три вкладки, ноль сырого конфига.
+          Для тех, кто просто хочет понять, почему «интернет как бы есть, а YouTube нет».</p>
+        <ul class="ticks">
+          <li>Проверка ВПН и подписки</li>
+          <li>Репутация IP и Google RU</li>
+          <li>Заявка в техподдержку</li>
+        </ul>
+        <p class="muted" style="margin-top:1.6em">Переключатель в шапке открывает <b>Расширенный режим</b> —
+          все 6 вкладок инженерного набора.</p>
+      </div>
+      <figure><img src="{{IMG:screenshots/00-basic-mode-minimalist.svg}}" alt="Базовый режим VPN_Checker"><figcaption>Базовый режим · 3 вкладки, дефолт при запуске</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 08 SIX STEPS -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">07 / МАРШРУТ</div>
+    <h2>Шесть шагов<br>от «не работает» <em>до «вот причина».</em></h2>
+    <p class="lead">Каждая вкладка — самостоятельный этап.
+      Дальше в презентации — по одному слайду на шаг, с реальными экранами.</p>
+    <div class="steps">
+      <div><b>ШАГ 1</b><span>Аудит подписки и ключей</span></div>
+      <div><b>ШАГ 2</b><span>Защита DNS</span></div>
+      <div><b>ШАГ 3</b><span>Блокировки ТСПУ</span></div>
+      <div><b>ШАГ 4</b><span>Сеть Windows и SNI</span></div>
+      <div><b>ШАГ 5</b><span>Репутация IP и Google RU</span></div>
+      <div><b>ШАГ 6</b><span>Заявка в поддержку</span></div>
+    </div>
+    <div class="kpi">
+      <div><b>VLESS</b><small>Reality · XHTTP · Vision</small></div>
+      <div><b>AWG</b><small>AmneziaWG</small></div>
+      <div><b>HY2</b><small>Hysteria2</small></div>
+      <div><b>Happ</b><small>подписки и JSON</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- 09 STEP 1 -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">08 / ШАГ 1</div>
+    <h2>Каждый узел подписки —<br><em>проверен по правилам.</em></h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">Вставляете ссылку на подписку или ключ <code>vless://</code> — программа разбирает
+          все локации и проверяет конфиг на защищённость от ТСПУ.</p>
+        <ul class="ticks">
+          <li>VLESS Reality + XHTTP · SNI, fingerprint, public key, shortId</li>
+          <li>AmneziaWG и Hysteria2 — тоже</li>
+          <li>Понятные вердикты: ошибка / совет / отлично</li>
+          <li>Один клик «Проверить узел» — реальная доступность</li>
+        </ul>
+      </div>
+      <figure><img src="{{IMG:screenshots/01-config-audit-subscriptions.svg}}" alt="Аудит конфигурации"><figcaption>Расширенный режим · шаг 1 — аудит подписки</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 10 STEP 2 -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">09 / ШАГ 2</div>
+    <h2>DNS, который не<br><em>подменят по дороге.</em></h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">«Архитектор DNS»: выбираете профиль DoH — классический или приватный —
+          и программа аккуратно <em>вошивает</em> его в подписку, не ломая JSON.</p>
+        <ul class="ticks">
+          <li>Классика DoH: Cloudflare + Google</li>
+          <li>Приватный Ninja: Njalla + LibreDNS</li>
+          <li>Патч применяется к конфигу, а не к системе</li>
+        </ul>
+        <p class="muted" style="margin-top:1.4em">Никаких «сначала отключите ВПН и поправьте DNS руками».</p>
+      </div>
+      <figure><img src="{{IMG:screenshots/02-dns-architect-injection.svg}}" alt="DNS архитектор"><figcaption>Шаг 2 · DNS-профили и инъекция в конфиг</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 11 STEP 3 -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">10 / ШАГ 3</div>
+    <h2>ТСПУ оставляет<br><em>отпечатки.</em> Мы их читаем.</h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">Сканер блокировок проверяет ровно то, чем российские операторы
+          ломают VLESS и TLS-туннели.</p>
+        <ul class="ticks">
+          <li>Отсечка на 16 КБ в TLS-handshake</li>
+          <li>Подмена сертификатов</li>
+          <li>Блокировка UDP / STUN</li>
+          <li>Режим «Белых списков»</li>
+        </ul>
+        <p class="muted" style="margin-top:1.4em">Один запуск — и видно, деградирует канал из-за DPI или из-за самого сервера.</p>
+      </div>
+      <figure><img src="{{IMG:screenshots/03-tspu-fingerprints-16kb.svg}}" alt="Отпечатки ТСПУ"><figcaption>Шаг 3 · сканирование ТСПУ и DPI-отпечатков</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 12 STEP 4 -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">11 / ШАГ 4</div>
+    <h2>Стек Windows слева.<br><em>Охотник за SNI</em> справа.</h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">Две половины одной проблемы: «где утекает» и «что подставить вместо домена».</p>
+        <ul class="ticks">
+          <li>TUN / Wintun поднят?</li>
+          <li>Утечки DNS и IPv6</li>
+          <li>MTU и локальные прокси-порты</li>
+          <li>Живой подбор SNI для Reality по RFC 8446 / TLS 1.3</li>
+        </ul>
+        <p class="muted" style="margin-top:1.4em">SNI проверяется настоящим ServerHello, а не «на глаз» по ping.</p>
+      </div>
+      <figure><img src="{{IMG:screenshots/04-windows-stack-sni-hunter.svg}}" alt="Стек Windows и SNI-хантер"><figcaption>Шаг 4 · Windows stack + Reality SNI hunter</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 13 STEP 5 / 6 SIGNALS -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">12 / ШАГ 5 · ГЛАВНОЕ</div>
+    <h2>Тот самый тест на<br>«прокажённость». <em>Допилен.</em></h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">Шесть независимых живых сигналов вместо одной догадки.
+          Все запросы — параллельно, каждый со своим вердиктом.</p>
+        <ul class="ticks" style="gap:8px">
+          <li>YouTube <code>INNERTUBE_CONTEXT_GL</code><small>регион из служебного ответа, а не из GeoIP</small></li>
+          <li>YouTube Premium · «not available in your country»</li>
+          <li>Google Play: регион и <b>валюта</b> витрины (RUB = метка RU)</li>
+          <li>Google Terms / Search / <code>/sorry/</code></li>
+          <li>Gemini Web — <code>/unsupported</code>, 403, 451</li>
+          <li>Google AI Studio + API-шлюз</li>
+        </ul>
+        <p class="muted" style="margin-top:1.2em">Плюс обход EU consent-wall: cookies <code>SOCS</code> + <code>CONSENT</code>
+          и десктопный Chrome UA — иначе немецкий или нидерландский узел просто редиректит на согласие и врёт «неизвестно».</p>
+      </div>
+      <figure><img src="{{IMG:screenshots/05-ip-reputation-google-ru.svg}}" alt="Детектор Google RU"><figcaption>Шаг 5 · метка RU обнаружена, но AI Studio пускает</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 14 AI STUDIO -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">13 / ЗАЧЕМ ЭТО ЛИЧНО МНЕ</div>
+    <h2>Доступ к <em>Google AI Studio</em><br>важнее, чем YouTube.</h2>
+    <div class="columns">
+      <div>
+        <p class="lead">Для работы с моделями нужен не «YouTube кое-как», а стабильный доступ
+          к AI Studio и Generative Language API. И у Google на них — <em>другая гео-таблица</em>.</p>
+        <p class="muted">Поэтому в v2.3 AI Studio и Gemini вынесены в <b>отдельные бейджи</b>:
+          приговор по метке RU не подменяет собой их статус. И если AI Studio пускает «прокажённый» IP —
+          программа прямо пишет, что это норма и объясняет причину.</p>
+        <div class="badge-row">
+          <span class="badge n">МЕТКА RU: ЕСТЬ</span>
+          <span class="badge ok">AI STUDIO: ПУСКАЕТ</span>
+          <span class="badge no">GEMINI: БЛОК</span>
+        </div>
+      </div>
+      <div class="stack">
+        <div class="tile"><b>1</b><span><code>aistudio.google.com/prompts/new_chat</code><small>живая проверка веб-интерфейса AI Studio</small></span></div>
+        <div class="tile"><b>2</b><span><code>generativelanguage.googleapis.com/v1beta/models</code><small>безавторизационный зонд API-шлюза</small></span></div>
+        <div class="tile"><b>3</b><span>Различает гео-блок и норму<small>«User location is not supported» ≠ «Method doesn't allow unregistered callers»</small></span></div>
+        <div class="tile"><b>4</b><span>Callout о расхождении<small>«метка RU есть, но AI Studio пускает» — с пояснением почему</small></span></div>
+      </div>
+    </div>
+    <p class="footnote">Практический смысл: не надо гадать и менять сервер вслепую.
+      Видно, что именно сломано — и не сломается ли AI Studio на следующем узле.</p>
+  </div>
+</section>
+
+<!-- 15 RIPE / RDAP -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">14 / ВСЯ ПОДПИСКА, А НЕ ОДИН IP</div>
+    <h2>Аудит всех узлов<br>по <em>RIPE/RDAP WHOIS.</em></h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">Проверять только текущий выходной IP мало: узлов в подписке три, пять, десять.
+          Программа прогоняет их все и ставит честный риск.</p>
+        <ul class="ticks">
+          <li><b>Критичный</b> — RU в GeoIP или российский LIR/ORG в RDAP</li>
+          <li><b>Высокий</b> — ASN из каталога популярных у РФ-ВПН хостеров, флаги Proxy/VPN</li>
+          <li><b>Средний · ДЦ</b> — «нужен живой тест», без вранья про низкий риск</li>
+          <li><b>Низкий</b> — только чистый зарубежный ISP</li>
+        </ul>
+        <p class="muted" style="margin-top:1.2em">И кнопка <b>«Проверить вживую»</b> на каждой карточке:
+          переключились на узел в Happ — нажали — карточка получила штамп с фактическим вердиктом Google, AI Studio, Gemini и валютой Play.</p>
+      </div>
+      <div class="stack">
+        <div class="tile"><b>NL</b><span>AEZA · ORG-AGL12-<b>RU</b><small>живой тест: метка RU есть, AI Studio пускает, Play: RUB</small></span></div>
+        <div class="tile"><b>FI</b><span>Hetzner · DE<small>дата-центр без РФ-следов → «средний, нужен живой тест»</small></span></div>
+        <div class="tile"><b>DE</b><span>Deutsche Telekom · DTAG-DIAL<small>чистый ISP, низкий риск</small></span></div>
+        <div class="tile"><b>+</b><span>4 GeoIP-источника параллельно<small>ipwho.is · ip-api · ipinfo · Cloudflare AMS</small></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 16 STEP 6 -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">15 / ШАГ 6</div>
+    <h2>Отчёт в поддержку —<br>без паролей и <em>ключей.</em></h2>
+    <div class="columns wide-left">
+      <div>
+        <p class="lead">Классическая боль: пишешь в поддержку — и либо от тебя требуют конфиг,
+          либо ты сам случайно палишь ключ в чате.</p>
+        <ul class="ticks">
+          <li>Срез без ВПН</li>
+          <li>Срез с ВПН</li>
+          <li>Галочки наблюдаемых проблем</li>
+          <li>Готовый текст для Telegram — маскированный</li>
+        </ul>
+        <p class="muted" style="margin-top:1.2em">Отчёт не привязан к одному узлу и не содержит секретов конфигурации.</p>
+      </div>
+      <figure><img src="{{IMG:screenshots/06-support-ticket-generator.svg}}" alt="Генератор заявки"><figcaption>Шаг 6 · генератор тикета для Telegram</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<!-- 17 COMPARISON -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">16 / СРАВНЕНИЕ</div>
+    <h2>v1 против v2.<br><em>По делу.</em></h2>
+    <table class="cmp">
+      <tr><th>Критерий</th><th>NetworkChecker 1.6</th><th>VPN_Checker 2.3</th></tr>
+      <tr><td>Задача</td><td class="v1">диагностика сети Windows</td><td class="v2">аудит ВПН-подписок и гео-метки Google</td></tr>
+      <tr><td>Тест «прокажённости» Google</td><td class="v1">эвристика по GeoIP, 0 запросов</td><td class="v2"><strong>6 живых сигналов</strong>, каждый со своим вердиктом</td></tr>
+      <tr><td>Google AI Studio</td><td class="v1">не проверялся вообще</td><td class="v2"><strong>отдельный бейдж</strong> + зонд API-шлюза</td></tr>
+      <tr><td>Gemini</td><td class="v1">—</td><td class="v2">отдельный бейдж + callout о расхождении</td></tr>
+      <tr><td>Аудит подписки</td><td class="v1">нет</td><td class="v2">все IP узлов + RIPE/RDAP + 4-уровневый риск</td></tr>
+      <tr><td>Живой штамп на узле</td><td class="v1">нет</td><td class="v2">«Проверить вживую» на каждой карточке</td></tr>
+      <tr><td>ТСПУ / DPI</td><td class="v1">косвенно</td><td class="v2">16 КБ, UDP/STUN, подмена сертификатов, белые списки</td></tr>
+      <tr><td>Правка конфига</td><td class="v1">руками</td><td class="v2">DNS/SNI инъекция в подписку</td></tr>
+      <tr><td>Отчёт в поддержку</td><td class="v1">экспорт по сети</td><td class="v2">маскированный тикет для Telegram</td></tr>
+    </table>
+    <p class="footnote">NetworkChecker никуда не делся — он остаётся отдельной веткой со своей аудиторией.
+      VPN_Checker — не «новая версия», а самостоятельный продукт, выросший из того же кода.</p>
+  </div>
+</section>
+
+<!-- 18 ENGINEERING -->
+<section class="slide">
+  <div class="inner">
+    <div class="eyebrow">17 / ИНЖЕНЕРИЯ</div>
+    <h2>Не скрипт.<br><em>Приложение.</em></h2>
+    <div class="columns">
+      <div>
+        <ul class="ticks">
+          <li>.NET 10 · C# 14 · Avalonia UI 12.1.4</li>
+          <li>Чистое ядро <code>VpnChecker.Core</code> без UI-зависимостей</li>
+          <li>MVVM на CommunityToolkit · <code>TreatWarningsAsErrors</code></li>
+          <li>33 юнит-теста на парсеры, сигналы Google, RDAP, DPI и стек Windows</li>
+          <li>Лицензия AGPL-3.0 — открытый код целиком</li>
+        </ul>
+        <p class="muted" style="margin-top:1.4em">Всё работает локально. Без аккаунта, без облака, без сбора ключей:
+          конфиги и подписки не покидают вашу машину.</p>
+      </div>
+      <div class="grid two">
+        <div class="card"><span class="n">CORE</span><h3>Диагностика</h3><p>Парсеры, аудит, зонды, сканеры — чистый C#.</p></div>
+        <div class="card"><span class="n">APP</span><h3>Интерфейс</h3><p>Avalonia, два режима, 3 или 6 вкладок.</p></div>
+        <div class="card"><span class="n">TESTS</span><h3>Тесты</h3><p>xUnit на реальных сценариях, а не на заглушках.</p></div>
+        <div class="card"><span class="n">LICENSE</span><h3>AGPL-3.0</h3><p>Форк, изучение, собственные сборки.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 19 FINAL -->
+<section class="slide cover">
+  <div class="inner">
+    <div class="eyebrow">18 / ИТОГ</div>
+    <h2>Меньше догадок.<br><em>Больше доказательств.</em></h2>
+    <p class="lead">VPN_Checker отвечает на конкретный вопрос: <em>что именно Google думает о моём IP</em> —
+      и пускает ли он туда, куда мне нужно. Включая AI Studio.</p>
+    <div class="pills"><span>WINDOWS 10 / 11</span><span>.NET 10</span><span>OPEN SOURCE</span><span>AGPL-3.0</span></div>
+    <div class="quote" style="margin-top:3.2vh">
+      Началось с NetworkChecker: «что происходит с сетью».
+      Продолжилось VPN_Checker: «почему Google считает меня российским — и что с этим делать».
+      <small>ANFIELDCORSAIR · 2026</small>
+    </div>
+    <p class="repo">github.com/AnfieldCorsair &nbsp;·&nbsp; VPN_Checker v2.3.0</p>
+  </div>
+</section>
+
+</div>
+
+<nav class="nav" aria-label="Навигация по слайдам">
+  <button id="prev" aria-label="Предыдущий слайд">← Назад</button>
+  <button id="next" aria-label="Следующий слайд">Далее →</button>
+  <span class="hint">← → на клавиатуре · P — печать / PDF</span>
+  <span class="counter" id="count"></span>
+</nav>
+<div class="progress"><i id="bar"></i></div>
+
+<script>
+(function(){
+  var slides=[].slice.call(document.querySelectorAll('.slide')),
+      count=document.getElementById('count'),
+      bar=document.getElementById('bar'),
+      n=0;
+  function show(i){
+    n=Math.max(0,Math.min(slides.length-1,i));
+    slides.forEach(function(s,j){
+      s.classList.toggle('active',j===n);
+      s.setAttribute('aria-hidden',j!==n);
+    });
+    count.textContent=String(n+1).padStart(2,'0')+' / '+slides.length;
+    bar.style.width=((n+1)/slides.length*100)+'%';
+    history.replaceState(null,'','#'+(n+1));
+    window.scrollTo(0,0);
+  }
+  document.getElementById('prev').onclick=function(){show(n-1)};
+  document.getElementById('next').onclick=function(){show(n+1)};
+  addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='PageDown'||e.key===' '){e.preventDefault();show(n+1)}
+    if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();show(n-1)}
+    if(e.key==='Home'){e.preventDefault();show(0)}
+    if(e.key==='End'){e.preventDefault();show(slides.length-1)}
+    if(e.key.toLowerCase()==='p'){window.print()}
+  });
+  var x0=null;
+  addEventListener('touchstart',function(e){x0=e.touches[0].clientX},{passive:true});
+  addEventListener('touchend',function(e){
+    if(x0===null)return;
+    var dx=e.changedTouches[0].clientX-x0;
+    if(Math.abs(dx)>60){dx<0?show(n+1):show(n-1)}
+    x0=null;
+  },{passive:true});
+  show((parseInt(location.hash.slice(1),10)||1)-1);
+})();
+</script>
+</body>
+</html>
