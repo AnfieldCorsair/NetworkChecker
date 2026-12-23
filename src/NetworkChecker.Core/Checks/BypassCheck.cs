@@ -9,7 +9,7 @@ namespace NetworkChecker.Core.Checks;
 /// <summary>
 /// Локальные средства обхода: открытые порты прокси на loopback, SOCKS5/HTTP-прокси,
 /// предположительные локальные API. Одного ответа недостаточно для установления программы.
-/// Аналог BypassChecker (Android).
+/// Идея проверки — из Android-приложения RKNHardering, реализация своя.
 /// </summary>
 public sealed class BypassCheck(IHttpProbe http) : ICheck
 {

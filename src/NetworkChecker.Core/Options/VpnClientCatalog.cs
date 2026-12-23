@@ -2,7 +2,7 @@ namespace NetworkChecker.Core.Options;
 
 /// <summary>
 /// Каталог маркеров, по которым ищутся клиенты обхода блокировок.
-/// Аналог VpnAppCatalog/VpnAppClassifier из Android-версии, адаптированный под Windows.
+/// Идея каталога — из Android-приложения RKNHardering, список составлен для Windows.
 /// </summary>
 public sealed class VpnClientCatalog
 {

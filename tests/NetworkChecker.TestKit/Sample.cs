@@ -131,7 +131,7 @@ public static class Sample
                 OsDescription = "Windows 11 (build 26100)",
                 MachineName = "DESKTOP-TEST",
                 UserName = "user",
-                AppVersion = "1.0.0.0",
+                AppVersion = "1.6.5",
                 PrivacyMode = false,
                 Adapters =
                 [

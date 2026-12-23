@@ -135,7 +135,7 @@ public sealed class CheckRunner(IEnumerable<ICheck> checks, IPlatformProbe platf
             OsDescription = os.Description,
             MachineName = privacyMode ? "•••" : Environment.MachineName,
             UserName = privacyMode ? "•••" : Environment.UserName,
-            AppVersion = typeof(CheckRunner).Assembly.GetName().Version?.ToString() ?? "1.0.0",
+            AppVersion = AppInfo.Version,
             Adapters = adapters,
             Proxy = proxy,
             PrivacyMode = privacyMode,

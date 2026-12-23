@@ -8,7 +8,7 @@ using NetworkChecker.Core.Net;
 namespace NetworkChecker.Core.Checks;
 
 /// <summary>
-/// GeoIP + hosting/proxy-сигналы. Паритет с GeoIpChecker (Android):
+/// GeoIP + hosting/proxy-сигналы. Идея — из Android-приложения RKNHardering, реализация своя:
 /// несколько независимых провайдеров, majority vote по hosting, «хоть один» по proxy.
 /// </summary>
 public sealed class GeoIpCheck(IHttpProbe http) : ICheck

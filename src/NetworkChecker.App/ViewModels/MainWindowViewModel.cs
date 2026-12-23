@@ -1,6 +1,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
+using NetworkChecker.Core;
 
 namespace NetworkChecker.App.ViewModels;
 
@@ -29,6 +30,9 @@ public sealed partial class MainWindowViewModel : ViewModelBase, IDisposable
 
     public override string Title => "NetworkChecker";
     public override string Icon => "\uE7F4";
+
+    /// <summary>Подпись под меню: версия из сборки и статус проекта.</summary>
+    public string VersionLine { get; } = $"v{AppInfo.Version} Legacy · .NET 10";
 
     public ObservableCollection<ViewModelBase> Pages { get; }
     public ObservableCollection<NavItem> NavItems { get; }

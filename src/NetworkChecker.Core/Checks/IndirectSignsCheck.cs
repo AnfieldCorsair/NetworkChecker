@@ -8,7 +8,7 @@ namespace NetworkChecker.Core.Checks;
 
 /// <summary>
 /// Косвенные признаки: интерфейсы, маршруты по умолчанию, DNS (включая split-DNS),
-/// hosts-файл, MTU туннелей. Аналог IndirectSignsChecker (Android).
+/// hosts-файл, MTU туннелей. Идея — из Android-приложения RKNHardering, реализация своя.
 /// </summary>
 public sealed class IndirectSignsCheck(IPlatformProbe platform) : ICheck
 {
@@ -155,7 +155,7 @@ public sealed class IndirectSignsCheck(IPlatformProbe platform) : ICheck
     }
 }
 
-/// <summary>Эвристики имён сетевых интерфейсов (порт NetworkInterfacePatterns с Android-версии).</summary>
+/// <summary>Эвристики имён сетевых интерфейсов (списки и сопоставление — под Windows).</summary>
 public static class InterfaceNaming
 {
     private static readonly string[] TunnelPrefixes =

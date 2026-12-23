@@ -28,7 +28,7 @@ public enum CheckStatus
     Failed = 4,
 }
 
-/// <summary>Идентификаторы модулей проверки (паритет с Android-версией).</summary>
+/// <summary>Идентификаторы модулей проверки.</summary>
 public enum CheckCategory
 {
     GeoIp = 0,

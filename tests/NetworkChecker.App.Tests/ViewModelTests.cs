@@ -108,6 +108,16 @@ public class MainWindowViewModelTests
     }
 
     [AvaloniaFact]
+    public void Version_line_comes_from_assembly()
+    {
+        using var env = new TempEnv();
+        using var main = Build(env);
+
+        var version = typeof(MainWindowViewModel).Assembly.GetName().Version!.ToString(3);
+        Assert.StartsWith($"v{version} Legacy", main.VersionLine, StringComparison.Ordinal);
+    }
+
+    [AvaloniaFact]
     public void Mode_toggle_switches_between_simple_and_pro()
     {
         using var env = new TempEnv();
@@ -396,7 +406,7 @@ public class LocalizationCoverageTests
                 Assert.DoesNotMatch("[А-Яа-яЁё]", item.Body));
             var capture = new CaptureViewModel();
             Assert.Equal("Packet viewer", capture.Title);
-            Assert.Contains("not available yet", capture.Status);
+            Assert.Contains("not included", capture.Status);
             Assert.Equal("Open PCAP / PCAPNG", NetworkChecker.App.Localization.Localizer.T("Открыть PCAP / PCAPNG"));
             Assert.Equal(currentCulture, System.Globalization.CultureInfo.CurrentUICulture);
         }

@@ -3,8 +3,8 @@ using NetworkChecker.Core.Models;
 namespace NetworkChecker.Core.Verdict;
 
 /// <summary>
-/// Итоговый вердикт. Логика повторяет идею VerdictEngine из Android-версии:
-/// эвристическая оценка: один критический признак тоже может дать «Обнаружено».
+/// Итоговый вердикт. Идея — из Android-приложения RKNHardering, правила и веса свои.
+/// Эвристическая оценка: один критический признак тоже может дать «Обнаружено».
 /// Это не подтверждает перехват или активный обход.
 /// </summary>
 public static class VerdictEngine
