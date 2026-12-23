@@ -107,7 +107,7 @@ public sealed class FakePlatformProbe : IPlatformProbe
 /// <summary>HTTP-заглушка: отвечает по словарю «подстрока URL → тело».</summary>
 public sealed class FakeHttpProbe : IHttpProbe
 {
-    public string UserAgent { get; set; } = "NetworkChecker/1.1 (+Windows; local diagnostics, test)";
+    public string UserAgent { get; set; } = "NetworkChecker/1.6.5 (+Windows; local diagnostics, test)";
     public Dictionary<string, string> Responses { get; } = new(StringComparer.OrdinalIgnoreCase);
     public List<string> Requested { get; } = [];
 

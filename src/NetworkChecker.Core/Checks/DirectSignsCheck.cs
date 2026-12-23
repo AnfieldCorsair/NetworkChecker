@@ -11,7 +11,7 @@ namespace NetworkChecker.Core.Checks;
 /// <summary>
 /// Прямые признаки на ПК: системный прокси, TUN/TAP-адаптеры, VPN-подключения ОС,
 /// запущенные клиенты обхода, установленные приложения и правила файрвола (kill switch).
-/// Аналог DirectSignsChecker (Android: NetworkCapabilities, VpnService, список пакетов).
+/// Идея проверки — из Android-приложения RKNHardering, источники данных и реализация свои.
 /// </summary>
 public sealed class DirectSignsCheck(IPlatformProbe platform, VpnClientCatalog catalog, IHttpProbe? http = null) : ICheck
 {

@@ -10,7 +10,7 @@ public sealed class HttpProbe : IHttpProbe, IDisposable
     private readonly HttpClient _direct;
     private readonly HttpClient _system;
 
-    public string UserAgent { get; } = "NetworkChecker/1.0 (+Windows; local diagnostics)";
+    public string UserAgent { get; } = $"NetworkChecker/{AppInfo.Version} (+Windows; local diagnostics)";
 
     public HttpProbe()
     {

@@ -53,7 +53,7 @@ public sealed partial class GuideViewModel : ViewModelBase
                     new("Системный прокси", "Читаются ключи WinINET в HKCU\\...\\Internet Settings (ProxyEnable, ProxyServer, AutoConfigURL), машинные DefaultConnectionSettings и переменные HTTP_PROXY/ALL_PROXY.", "реестр", "#4EA1FF"),
                     new("TUN/TAP-адаптеры", "Через NetworkInterface ищутся интерфейсы типа Tunnel и имена вида tun/tap/wg/wintun/nordlynx/amnezia/clash-*. Активный туннель может иметь разные причины и не подтверждает маршрут браузера.", "сеть", "#4EA1FF"),
                     new("VPN-профили ОС", "Get-VpnConnection (все пользователи и текущий). Активное подключение = критичный сигнал, наличие профиля = контекст.", "PowerShell", "#B061D6"),
-                    new("Запущенные клиенты", "Сверка имён процессов и путей с каталогом из 38 маркеров: WireGuard, OpenVPN, v2rayN, Xray, NekoRay, Clash, sing-box, Hiddify, Tor, GoodbyeDPI, zapret и др.", "каталог", "#4EA1FF"),
+                    new("Запущенные клиенты", "Сверка имён процессов и путей с каталогом из 37 программ: WireGuard, OpenVPN, v2rayN, Xray, NekoRay, Clash, sing-box, Hiddify, Tor, GoodbyeDPI, zapret и др.", "каталог", "#4EA1FF"),
                     new("Установленные приложения", "Три ветки Uninstall в реестре (HKLM, WOW6432Node, HKCU). Факт установки — warning, а не приговор.", "реестр", "#4EA1FF"),
                     new("Kill switch", "Правила outbound-block в Windows Firewall, связанные с VPN-клиентом. Типичны для «защиты от утечек».", "файрвол", "#F2913D"),
                 ],
@@ -81,7 +81,7 @@ public sealed partial class GuideViewModel : ViewModelBase
                 Items =
                 [
                     new("Сканирование портов", "20 типовых портов (1080, 1087, 2080, 3128, 7890, 7897, 8080, 8888, 9050, 10808, 20170...). Каждый проверяется на SOCKS5-приветствие и CONNECT-ответ.", "порты", "#4EA1FF"),
-                    new("Xray API", "HTTP-ответ на порту 10085 не доказывает Xray. Проверка Xray gRPC пока не реализована.", "API", "#4EA1FF"),
+                    new("Xray API", "HTTP-ответ на порту 10085 не доказывает Xray. Проверки Xray gRPC в приложении нет.", "API", "#4EA1FF"),
                     new("Clash/Mihomo API", "Ответ /version на портах 9090/9091 не позволяет надёжно определить программу.", "API", "#4EA1FF"),
                     new("Связка SOCKS5 + TUN", "Сочетание SOCKS5 и адаптера возможно в разных конфигурациях; использование браузером не проверяется.", "эвристика", "#F2913D"),
                 ],

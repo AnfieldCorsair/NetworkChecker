@@ -15,7 +15,7 @@ public sealed partial class CaptureViewModel : ViewModelBase
 
     [ObservableProperty] private CapturePacket? _selected;
     [ObservableProperty] private bool _isBusy;
-    [ObservableProperty] private string _status = Localizer.T("Откройте файл PCAP или PCAPNG. Захват и фоновый мониторинг ещё не подключены.");
+    [ObservableProperty] private string _status = Localizer.T("Откройте файл PCAP или PCAPNG. Живого захвата и фонового мониторинга в приложении нет.");
 
     public async Task LoadAsync(Stream stream, CancellationToken ct = default)
     {
